@@ -10,5 +10,14 @@ module Index
     def current_sort
       @facet_field.paginator.sort
     end
+
+    # Kaminari's pagination labels contain HTML entities (e.g. "&lsaquo; Prev")
+    def previous_label
+      t('views.pagination.previous').html_safe
+    end
+
+    def next_label
+      t('views.pagination.next').html_safe
+    end
   end
 end

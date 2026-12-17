@@ -20,5 +20,9 @@ jobs:
         with:
           bundler-cache: true
           ruby-version: ${{ matrix.ruby }}
+      - name: Run herb analyze
+        run: bundle exec herb analyze app
+      - name: Run herb lint
+        run: bundle exec herb lint app
       - name: Run CI rake task
         run: bin/rake ci
