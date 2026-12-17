@@ -209,7 +209,6 @@ class CatalogController < ApplicationController
     config.add_search_field('title') do |field|
       # solr_parameters hash are sent to Solr as ordinary url query params.
       field.solr_parameters = {
-        'spellcheck.dictionary': 'title',
         qf: '${title_qf}',
         pf: '${title_pf}'
       }
@@ -217,7 +216,6 @@ class CatalogController < ApplicationController
 
     config.add_search_field('author') do |field|
       field.solr_parameters = {
-        'spellcheck.dictionary': 'author',
         qf: '${author_qf}',
         pf: '${author_pf}'
       }
@@ -225,7 +223,6 @@ class CatalogController < ApplicationController
 
     config.add_search_field('subject') do |field|
       field.solr_parameters = {
-        'spellcheck.dictionary': 'subject',
         qf: '${subject_qf}',
         pf: '${subject_pf}'
       }
@@ -247,10 +244,6 @@ class CatalogController < ApplicationController
     # config.add_sort_field 'author', sort: 'author_si asc, title_si asc', label: 'author'
     config.add_sort_field 'publication_year_isi desc', label: 'publication year'
     config.add_sort_field 'timestamp desc', label: 'recently added', show: false
-
-    # If there are more than this many search results, no spelling ("did you
-    # mean") suggestion is offered.
-    config.spell_max = 5
 
     # Configuration for autocomplete suggester
     config.autocomplete_enabled = false
